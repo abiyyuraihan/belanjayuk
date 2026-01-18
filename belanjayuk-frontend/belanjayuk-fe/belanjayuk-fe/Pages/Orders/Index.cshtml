@@ -1,0 +1,26 @@
+﻿@page
+@model belanjayuk_fe.Pages.Orders.IndexModel
+
+<h2>Pesanan Saya</h2>
+
+@if (!Model.Orders.Any())
+{
+    <p>Belum ada pesanan</p>
+}
+else
+{
+    @foreach (var order in Model.Orders)
+    {
+        <div class="card" style="margin-bottom:15px;">
+            <strong>Order ID:</strong> @order.IdBuyerTransaction <br />
+            <strong>Total:</strong> Rp @order.FinalPrice.ToString("N0") <br />
+
+            <button onclick="openDetail('@order.IdBuyerTransaction')">
+                Lihat Detail
+            </button>
+        </div>
+    }
+}
+
+
+

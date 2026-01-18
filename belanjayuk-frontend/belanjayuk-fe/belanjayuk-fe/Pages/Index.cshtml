@@ -1,0 +1,39 @@
+﻿@page
+@model IndexModel
+
+<h2 class="page-title">Produk Terbaru</h2>
+
+@if (!Model.Products.Any())
+{
+    <p class="empty-text">Tidak ada produk.</p>
+}
+else
+{
+    <div class="product-grid">
+        @foreach (var p in Model.Products)
+        {
+            <div class="product-card">
+
+                <h4 class="product-title">@p.ProductName</h4>
+
+                <p class="product-price">
+                    Rp @p.PriceAfterDiscount.ToString("N0")
+                </p>
+
+                <p class="product-rating">
+                    ⭐ @p.AvgRating
+                </p>
+
+                <form method="post" asp-page-handler="AddToCart">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="idProduct" value="@p.IdProduct" />
+
+                    <button type="submit" class="btn btn-primary full-width">
+                        Tambah ke Keranjang
+                    </button>
+                </form>
+
+            </div>
+        }
+    </div>
+}

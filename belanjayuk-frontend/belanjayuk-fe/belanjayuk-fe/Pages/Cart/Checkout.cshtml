@@ -1,0 +1,20 @@
+﻿@page
+@model belanjayuk_fe.Pages.Cart.CheckoutModel
+
+<h2>Pembayaran</h2>
+
+<form method="post">
+    <label>Pilih Metode Pembayaran</label><br />
+
+    <select asp-for="SelectedPaymentId" asp-items="Model.PaymentOptions">
+        <option value="">-- pilih --</option>
+    </select>
+
+    <br /><br />
+    <button type="submit">Bayar</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <p style="color:red">@Model.ErrorMessage</p>
+}

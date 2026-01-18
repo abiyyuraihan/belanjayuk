@@ -1,0 +1,17 @@
+﻿@page
+@model CartModel
+<form method="post" asp-page="/Cart/Checkout">
+    @foreach (var item in Model.Items)
+    {
+        <div>
+            <input type="checkbox"
+                   name="SelectedCartIds"
+                   value="@item.IdBuyerCart" />
+            @item.ProductName - Qty: @item.Qty
+        </div>
+    }
+
+    <button type="submit">Checkout</button>
+</form>
+
+

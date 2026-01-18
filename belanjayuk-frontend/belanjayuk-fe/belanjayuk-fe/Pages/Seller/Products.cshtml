@@ -1,0 +1,27 @@
+﻿@page
+@model belanjayuk_fe.Pages.Seller.ProductsModel
+
+<h2>Produk Saya</h2>
+
+@if (!Model.Products.Any())
+{
+    <p>Belum ada produk.</p>
+}
+else
+{
+    <table>
+        <tr>
+            <th>Nama</th>
+            <th>Harga</th>
+            <th>Stok</th>
+        </tr>
+        @foreach (var p in Model.Products)
+        {
+            <tr>
+                <td>@p.ProductName</td>
+                <td>Rp @p.PriceAfterDiscount.ToString("N0")</td>
+                <td>@p.Qty</td>
+            </tr>
+        }
+    </table>
+}

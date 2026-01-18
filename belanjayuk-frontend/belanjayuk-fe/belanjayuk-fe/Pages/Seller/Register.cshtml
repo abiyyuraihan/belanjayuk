@@ -1,0 +1,43 @@
+﻿@page
+@model belanjayuk_fe.Pages.Seller.RegisterModel
+
+<h2>Daftar Menjadi Seller</h2>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <p style="color:red">@Model.ErrorMessage</p>
+}
+
+<form method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label>Nama Toko</label>
+        <input asp-for="Input.NamaToko" id="namaToko" />
+    </div>
+
+    <div class="form-group">
+        <label>URL Toko</label>
+        <input asp-for="Input.UrlToko" id="urlToko" />
+        <small>Contoh: gesang, toko-jaya</small>
+    </div>
+
+    <div class="form-group">
+        <label>Deskripsi</label>
+        <textarea asp-for="Input.Deskripsi"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Alamat Lengkap</label>
+        <textarea asp-for="Input.AlamatLengkap"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>No HP Toko (Opsional)</label>
+        <input asp-for="Input.NoHpToko" />
+    </div>
+
+    <button type="submit" class="btn">Daftar Seller</button>
+</form>
+
+<script src="/js/seller.js"></script>

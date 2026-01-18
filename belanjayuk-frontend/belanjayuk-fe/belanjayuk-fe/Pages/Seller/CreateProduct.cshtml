@@ -1,0 +1,55 @@
+﻿@page
+@model CreateProductModel
+
+<h2>Tambah Produk</h2>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <p style="color:red">@Model.ErrorMessage</p>
+}
+
+<form method="post">
+    <div class="form-group">
+        <label>Nama Produk</label>
+        <input asp-for="Input.NamaBarang" />
+    </div>
+
+    <div class="form-group">
+        <label>Deskripsi</label>
+        <textarea asp-for="Input.DeskripsiBarang"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Harga</label>
+        <input asp-for="Input.Harga" type="number" />
+    </div>
+
+    <div class="form-group">
+        <label>Diskon (%)</label>
+        <input asp-for="Input.Diskon" type="number" />
+    </div>
+
+    <div class="form-group">
+        <label>Stok</label>
+        <input asp-for="Input.Stok" type="number" />
+    </div>
+
+    <div class="form-group">
+        <label>Kategori</label>
+        <select asp-for="Input.IdKategori">
+            @foreach (var c in Model.Categories)
+            {
+                <option value="@c.IdCategory">@c.CategoryName</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>URL Gambar Produk</label>
+        <input asp-for="Input.ImageUrl" placeholder="https://..." />
+        <small>Gunakan link gambar (Drive / Imgur)</small>
+    </div>
+
+
+    <button class="btn" type="submit">Simpan Produk</button>
+</form>

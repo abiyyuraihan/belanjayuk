@@ -1,0 +1,32 @@
+﻿@page
+@model belanjayuk_fe.Pages.Seller.OrdersModel
+
+<h2>Order Masuk</h2>
+
+@if (!Model.Orders.Any())
+{
+    <p>Belum ada order masuk</p>
+}
+else
+{
+    @foreach (var order in Model.Orders)
+    {
+        <div class="card p-3 mb-3">
+            <strong>Order ID:</strong> @order.IdBuyerTransaction <br />
+            <strong>Tanggal:</strong> @order.TransactionDate <br />
+            <strong>Pembayaran:</strong> @order.PaymentName <br />
+            <strong>Total:</strong> Rp @order.FinalPrice.ToString("N0")
+
+            <hr />
+
+            @foreach (var item in order.Products)
+            {
+                <div>
+                    @item.ProductName |
+                    Qty: @item.Qty |
+                    Rp @item.PriceAtTransaction.ToString("N0")
+                </div>
+            }
+        </div>
+    }
+}

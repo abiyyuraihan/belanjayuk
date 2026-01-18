@@ -1,0 +1,11 @@
+﻿.checkout-wrapper {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+}
+
+.summary {
+    background: #f9fafb;
+    padding: 20px;
+    border-radius: var(--radius);
+}

@@ -1,0 +1,44 @@
+﻿@page
+@model RegisterModel
+<link rel="stylesheet" href="/css/auth.css" />
+
+<h2>Buat Akun BelanjaYuk</h2>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="error">@Model.ErrorMessage</div>
+}
+
+<form method="post">
+    <label>Nama Lengkap</label>
+    <input asp-for="Input.NamaLengkap" />
+
+    <label>Username</label>
+    <input asp-for="Input.Username" />
+
+    <label>Email</label>
+    <input asp-for="Input.Email" />
+
+    <label>No. HP</label>
+    <input asp-for="Input.NoHP" />
+
+    <label>Kata Sandi</label>
+    <input asp-for="Input.KataSandi" type="password" />
+
+    <label>Konfirmasi Sandi</label>
+    <input asp-for="Input.KonfirmasiSandi" type="password" />
+
+    <label>Tanggal Lahir</label>
+    <input asp-for="Input.TanggalLahir" type="date" />
+
+    <label>Jenis Kelamin</label>
+    <select asp-for="Input.IdGender">
+        <option value="">-- Pilih --</option>
+        @foreach (var g in Model.Genders)
+        {
+            <option value="@g.IdGender">@g.GenderName</option>
+        }
+    </select>
+
+    <button type="submit">Buat Akun</button>
+</form>

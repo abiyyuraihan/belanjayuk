@@ -1,0 +1,56 @@
+﻿.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    white-space: nowrap;
+}
+
+a.btn {
+    color: inherit;
+}
+
+
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+}
+
+    .btn-primary:hover {
+        background: #1e40af;
+    }
+
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+    input:focus {
+        outline: none;
+        border-color: var(--primary);
+    }
+
+.card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 1px solid var(--border);
+}

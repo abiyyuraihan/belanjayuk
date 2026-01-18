@@ -1,0 +1,104 @@
+﻿@using belanjayuk_fe.Models
+@using System.Text.Json
+
+@{
+    UserSession? user = null;
+
+    var userJson = Context.Session.GetString("USER");
+    if (userJson != null)
+    {
+        user = JsonSerializer.Deserialize<UserSession>(userJson);
+    }
+
+    var isSellerMode = Context.Request.Path.StartsWithSegments("/Seller");
+}
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <title>BelanjaYuk</title>
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/checkout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+</head>
+<body>
+
+    @if (!isSellerMode)
+    {
+        <header class="navbar navbar-buyer">
+            <a asp-page="/Index" class="logo">
+                Belanja<span>Yuk</span>
+            </a>
+
+            <div class="nav-right">
+                @if (user == null)
+                {
+                    <a asp-page="/Auth/Login">Login</a>
+                    <a asp-page="/Auth/Register" class="btn btn-primary">Register</a>
+
+                }
+                else
+                {
+                    <span class="welcome">Halo, @user.Username</span>
+
+                    <a asp-page="/Cart/Index">🛒 Keranjang</a>
+                    <a asp-page="/Orders/Index">Pesanan Saya</a>
+
+                    @if (user.Roles.Contains("seller"))
+                    {
+                        <a asp-page="/Seller/Products" class="btn-outline">
+                            Seller Mode
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-page="/Seller/Register" class="btn-outline">
+                            Daftar Seller
+                        </a>
+                    }
+
+                    <form method="post" asp-page="/Auth/Logout">
+                        <button type="submit" class="btn-outline">Logout</button>
+                    </form>
+                }
+            </div>
+        </header>
+    }
+    @if (isSellerMode && user != null && user.Roles.Contains("seller"))
+{
+    <header class="navbar navbar-seller">
+        <div class="nav-left">
+            <span class="logo seller-logo">
+                Seller<span>Center</span>
+            </span>
+        </div>
+
+        <div class="nav-right">
+            <a asp-page="/Seller/Products">Produk</a>
+            <a asp-page="/Seller/CreateProduct">Tambah Produk</a>
+            <a asp-page="/Seller/Orders">Order Masuk</a>
+
+            <a asp-page="/Index" class="btn btn-outline">
+                Kembali ke Buyer
+            </a>
+
+            <form method="post" asp-page="/Auth/Logout">
+                <button type="submit" class="btn btn-outline">
+                    Logout
+                </button>
+            </form>
+        </div>
+    </header>
+}
+
+
+    <main class="container">
+        @RenderBody()
+    </main>
+
+</body>
+</html>
